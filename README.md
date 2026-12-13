@@ -15,19 +15,9 @@
   <img src="assets/sections/01-about-light.svg" width="100%" alt="01 About" />
 </picture>
 
-I'm **Garv**, an engineering student from India who turns ideas into working software. I build across the stack: AI pipelines, real-time apps, Flutter mobile apps and network algorithms. Most of my projects start from an everyday problem: crowded ER queues, buses nobody can track, civic complaints that go nowhere.
-
-```python
-class Garv:
-    handle      = "azezal1"
-    based_in    = "India"
-    languages   = ["Python", "TypeScript", "JavaScript", "Dart", "Java", "Kotlin"]
-    builds      = ["AI pipelines", "full-stack web apps", "Flutter apps", "network algorithms"]
-    open_source = {"contributing": "Rocket.Chat", "exploring": ["Oppia", "Supabase"]}
-
-    def currently(self):
-        return "studying, shipping side projects and sending PRs upstream"
-```
+<p align="center">
+  <img src="assets/about.svg" width="100%" alt="About Garv: an engineering student from India who turns everyday problems, like ER queues, untracked buses and lost civic complaints, into software. Languages: Python, TypeScript, Dart, Java, Kotlin. Builds AI pipelines, full-stack apps and Flutter apps. Contributing to Rocket.Chat, exploring Oppia and Supabase. 15+ projects built, 4 live demos, 2 PRs to Rocket.Chat, 6 languages." />
+</p>
 
 <br />
 
@@ -45,8 +35,8 @@ class Garv:
   <a href="https://github.com/azezal1/PatientPulseAI"><img src="assets/cards/patientpulse-ai.svg" width="49%" alt="PatientPulse AI: AI triage for Indian emergency rooms with voice commands in four languages." /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/azezal1/Scorelytics"><img src="assets/cards/scorelytics.svg" width="49%" alt="Scorelytics: grades OMR answer sheets from phone photos with OpenCV." /></a>
-  <a href="https://github.com/azezal1/Vaan-Megam"><img src="assets/cards/tdma-planner.svg" width="49%" alt="TDMA Slot Planner: collision-free radio scheduling with distance-2 DSATUR graph colouring." /></a>
+  <a href="https://github.com/azezal1/GovConnect"><img src="assets/cards/govconnect.svg" width="49%" alt="GovConnect: citizens report civic issues with photos and map pins, officials track them to resolution, and valid reports earn points." /></a>
+  <a href="https://github.com/azezal1/ArchGreen"><img src="assets/cards/archgreen.svg" width="49%" alt="ArchGreen: helps architects in India design greener buildings, with ROI-ranked certification credits and advice from a local Phi-3.5 model." /></a>
 </p>
 
 <p align="center">
@@ -80,10 +70,10 @@ class Garv:
 
 | Project | What it does | Built with |
 | :-- | :-- | :-- |
-| [**GovConnect**](https://github.com/azezal1/GovConnect) | Citizens report potholes, garbage and broken streetlights with photos and map pins; officials verify and resolve them, and valid reports earn points. | React · Express · PostgreSQL · Leaflet |
+| [**Scorelytics**](https://github.com/azezal1/Scorelytics) | Grades 100-question OMR sheets from phone photos: OpenCV finds the marked bubbles, an ML fallback settles unclear ones and Celery workers score whole batches. | FastAPI · OpenCV · PostgreSQL · Celery |
+| [**TDMA Slot Planner**](https://github.com/azezal1/Vaan-Megam) | Gives every radio in a network a collision-free time-slot using distance-2 DSATUR graph colouring. Built for Vaan Megam Networks. [Try it ↗](https://vaan-megam.vercel.app) | Python · NetworkX |
 | [**LeetFlow**](https://github.com/azezal1/LeetFlow) | Turns LeetCode practice into an RPG: XP, levels, streaks, 75+ badges, daily quests and topic-mastery analytics. | React · Node.js · MongoDB |
 | [**Footy Wars**](https://github.com/azezal1/futbolBIDS) | A real-time football player auction with live bidding over WebSockets. | Next.js · Socket.IO · Supabase |
-| [**ArchGreen**](https://github.com/azezal1/ArchGreen) | Climate-intelligence platform that helps architects in India design sustainable buildings, with on-device AI insights from Phi-3.5. | React · Tailwind · LM Studio |
 | [**StockWise**](https://github.com/azezal1/StockWise) | Inventory and sales manager for shopkeepers: low-stock alerts, invoices and demand forecasts. | React · Recharts · Docker |
 | [**COA Station**](https://github.com/azezal1/COA-STATION) | Interactive lab for computer organisation: base converters, logic gates, BCD arithmetic and register simulation. | React · TypeScript · Node.js |
 | [**Sudoku Solver Pro**](https://github.com/azezal1/sudoku-solver) | Watch a backtracking solver fill the grid step by step, with sound and animation. [Try it ↗](https://sudoku-solver-nu-plum.vercel.app) | React · Vite |

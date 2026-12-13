@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import html
 import math
+import re
 import textwrap
 from pathlib import Path
 
@@ -27,6 +28,7 @@ BG0, BG1 = "#060912", "#0C1222"
 LINE, TEXT, MUTED, DIM = "#1B2440", "#E6EDF7", "#8A97B1", "#4B5878"
 CYAN, VIOLET, AMBER = "#22D3EE", "#A78BFA", "#FBBF24"
 PINK, GREEN, BLUE = "#F472B6", "#34D399", "#60A5FA"
+TEAL = "#2DD4BF"
 SLOT_COLORS = [CYAN, VIOLET, AMBER, PINK, GREEN, BLUE, "#F87171", "#FB923C"]
 
 # Darker twins for text on a white background (light-mode section titles).
@@ -72,19 +74,36 @@ PROJECTS = [
               "time, takes voice commands and works in English, Hindi, Tamil "
               "and Spanish.",
          stack=["React", "TensorFlow.js", "Node.js", "Express"]),
-    dict(slug="scorelytics", title="Scorelytics", label="COMPUTER VISION",
-         accent=CYAN, motif="bubbles", live=False,
-         desc="Grades 100-question OMR sheets from phone photos. OpenCV finds "
-              "the marked bubbles, an ML fallback settles unclear ones and "
-              "Celery workers score whole batches.",
-         stack=["FastAPI", "OpenCV", "PostgreSQL", "Celery", "Redis"]),
-    dict(slug="tdma-planner", title="TDMA Slot Planner", label="WIRELESS · ALGORITHMS",
-         accent=BLUE, motif="slots", live=True,
-         desc="Gives every radio in a network a time-slot so no two collide, "
-              "using distance-2 DSATUR graph colouring to handle hidden "
-              "terminals. Built for Vaan Megam Networks.",
-         stack=["Python", "NetworkX", "Graph theory"]),
+    dict(slug="govconnect", title="GovConnect", label="CIVIC TECH · FULL-STACK",
+         accent=BLUE, motif="pin", live=False,
+         desc="Citizens report potholes, garbage and broken streetlights with "
+              "photos and map pins. Officials track each complaint from "
+              "Pending to Resolved, and valid reports earn reward points.",
+         stack=["React", "Express", "Sequelize", "Leaflet", "JWT"]),
+    dict(slug="archgreen", title="ArchGreen", label="CLIMATE TECH · LOCAL AI",
+         accent=TEAL, motif="building", live=False,
+         desc="Helps architects in India design greener buildings. Tracks "
+              "green-certification credits, ranks them by ROI and gives advice "
+              "from a local Phi-3.5 model, so project data stays on-device.",
+         stack=["React", "Tailwind", "Framer Motion", "LM Studio"]),
 ]
+
+# The About card: a code editor (tokens are coloured by highlight()) and stat tiles.
+ABOUT_CODE = [
+    'class Garv(Engineer):',
+    '    """Engineering student from India who turns everyday problems',
+    '    (ER queues, untracked buses, lost civic complaints) into software."""',
+    '',
+    '    based_in    = "India"',
+    '    languages   = ["Python", "TypeScript", "Dart", "Java", "Kotlin"]',
+    '    builds      = ["AI pipelines", "full-stack apps", "Flutter apps"]',
+    '    open_source = {"contributing": "Rocket.Chat", "exploring": ["Oppia", "Supabase"]}',
+    '',
+    '    def currently(self) -> str:',
+    '        return "studying, shipping side projects, sending PRs upstream"',
+]
+ABOUT_STATS = [("15+", "projects built", CYAN), ("4", "live demos", GREEN),
+               ("2", "PRs to Rocket.Chat", VIOLET), ("6", "languages", AMBER)]
 
 SECTIONS = [  # (file stem, label, accent)
     ("01-about", "ABOUT", CYAN),
@@ -366,7 +385,169 @@ def motif(kind, col):
                 op = ".9" if on else ".14"
                 out.append(f'<rect x="{x}" y="{y}" width="16" height="14" rx="3" fill="{SLOT_COLORS[r * 2 % 6] if on else col}" opacity="{op}"/>')
         return "<g>" + "".join(out) + "</g>"
+    if kind == "pin":  # a complaint dropped on a street map
+        streets = (f'<path d="M446 82H570M446 116H570M474 64V136M540 64V136" stroke="{col}" '
+                   f'stroke-opacity=".18" stroke-width="6" stroke-linecap="round"/>')
+        others = "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="{col}" opacity=".45"/>'
+                         for x, y in [(474, 116), (566, 82), (500, 82)])
+        pin = (f'<path d="M540 110C534 102 526 94 526 84A14 14 0 1 1 554 84C554 94 546 102 540 110Z" fill="{col}"/>'
+               f'<circle cx="540" cy="84" r="5" fill="{BG0}"/>')
+        ripple = (f'<ellipse cx="540" cy="112" rx="4" ry="1.6" fill="none" stroke="{col}" stroke-width="1.6">'
+                  f'<animate attributeName="rx" values="4;22" dur="2s" repeatCount="indefinite"/>'
+                  f'<animate attributeName="ry" values="1.6;7" dur="2s" repeatCount="indefinite"/>'
+                  f'<animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></ellipse>')
+        return f"<g>{streets}{others}{ripple}{pin}</g>"
+    if kind == "building":  # two towers and a leaf
+        win = "".join(f'<rect x="{x}" y="{y}" width="8" height="7" rx="1.5" fill="{col}" opacity=".35"/>'
+                      for x in (470, 484) for y in (84, 98, 112))
+        win += "".join(f'<rect x="{x}" y="{y}" width="7" height="7" rx="1.5" fill="{col}" opacity=".35"/>'
+                       for x in (506, 518) for y in (102, 116))
+        leaf = (f'<g><path d="M536 100C536 80 552 68 570 66C570 84 558 100 536 100Z" fill="{col}" opacity=".9"/>'
+                f'<path d="M538 98L562 74" stroke="{BG0}" stroke-width="1.6" stroke-linecap="round"/>'
+                f'<animateTransform attributeName="transform" type="rotate" values="-5 536 100;5 536 100;-5 536 100" '
+                f'dur="4s" repeatCount="indefinite"/></g>')
+        return (f'<g><path d="M446 134H570" {s} stroke-opacity=".5"/>'
+                f'<rect x="462" y="74" width="38" height="60" rx="4" {s}/>'
+                f'<rect x="500" y="94" width="32" height="40" rx="4" {s}/>{win}{leaf}</g>')
     return ""
+
+
+# ── about card: an editor window with highlighted Python, then stat tiles ──
+
+KEYWORDS = {"class", "def", "return"}
+SYNTAX = dict(kw=VIOLET, cls=CYAN, fn=BLUE, self=PINK, str="#86EFAC", doc="#62719A",
+              attr=TEXT, punct=MUTED, op=PINK)
+
+
+def highlight(lines):
+    """Turn the About code into (column, text, kind) tokens, one list per line."""
+    out, in_doc = [], False
+    for line in lines:
+        stripped = line.lstrip()
+        starts_doc = stripped.startswith('"""')
+        if in_doc or starts_doc:
+            out.append([(len(line) - len(stripped), stripped, "doc")] if stripped else [])
+            in_doc = (in_doc or starts_doc) and not (stripped.endswith('"""') and (in_doc or len(stripped) > 3))
+        else:
+            out.append(highlight_code(line))
+    return out
+
+
+def highlight_code(line):
+    tokens, col, prev = [], 0, ""
+    for m in re.finditer(r'"[^"]*"|\w+|->|\s+|.', line):
+        t = m.group()
+        if not t.isspace():
+            if t.startswith('"'):
+                kind = "str"
+            elif t in KEYWORDS:
+                kind = "kw"
+            elif t == "self":
+                kind = "self"
+            elif prev == "class" or t in ("Engineer", "str"):
+                kind = "cls"
+            elif prev == "def":
+                kind = "fn"
+            elif t in ("=", "->"):
+                kind = "op"
+            elif t[0].isalpha() or t[0] == "_":
+                kind = "attr"
+            else:
+                kind = "punct"
+            tokens.append((col, t, kind))
+            prev = t
+        col += len(t)
+    return tokens
+
+
+def about():
+    W, size, lh = 1200, 18, 30
+    cw = size * 0.6
+    bar, code_x, top = 46, 84, 46 + 36
+    n = len(ABOUT_CODE)
+    status_y = top + (n - 1) * lh + 30
+    E = status_y + 30                      # editor height
+    tile_y, tile_h, gap = E + 22, 120, 20
+    H = tile_y + tile_h
+
+    style = ("@keyframes in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}"
+             ".ln{animation:in .45s ease-out both}"
+             "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+             ".cur{animation:blink 1.05s step-end infinite}"
+             ".doc{font-style:italic}")
+    out = [f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>
+<radialGradient id="glow" cx="1" cy="0" r="0.6"><stop offset="0" stop-color="{CYAN}" stop-opacity=".1"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+<clipPath id="ed"><rect width="{W}" height="{E}" rx="18"/></clipPath></defs>""",
+           '<g clip-path="url(#ed)">',
+           f'<rect width="{W}" height="{E}" fill="url(#bg)"/>',
+           f'<rect width="{W}" height="{E}" fill="url(#glow)"/>',
+           f'<rect width="{W}" height="{bar}" fill="#0A0F1D"/>',
+           f'<rect y="{bar}" width="{W}" height="1" fill="{LINE}"/>',
+           f'<rect y="{status_y}" width="{W}" height="{E - status_y}" fill="#0A0F1D"/>',
+           f'<rect y="{status_y}" width="{W}" height="1" fill="{LINE}"/>',
+           '</g>',
+           f'<rect x=".5" y=".5" width="{W - 1}" height="{E - 1}" rx="18" fill="none" stroke="{LINE}"/>']
+
+    # title bar: window dots, the open tab, file info
+    for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"]):
+        out.append(f'<circle cx="{26 + i * 20}" cy="23" r="6" fill="{c}" opacity=".85"/>')
+    out.append(f'<rect x="96" y="8" width="128" height="38" rx="8" fill="{BG1}"/>'
+               f'<rect x="96" y="44" width="128" height="2" fill="{BG1}"/>'
+               f'<rect x="108" y="8" width="104" height="2" rx="1" fill="{CYAN}"/>'
+               f'<circle cx="116" cy="28" r="4" fill="{AMBER}"/>' + mono(128, 32.5, "garv.py", 14, TEXT))
+    out.append(mono(W - 24, 31, "Python 3  ·  UTF-8", 12.5, DIM, anchor="end"))
+
+    # code, revealed line by line
+    tokens = highlight(ABOUT_CODE)
+    last = n - 1
+    out.append(f'<rect x="1" y="{top + last * lh - 22}" width="{W - 2}" height="{lh}" fill="#FFFFFF" opacity=".035"/>')
+    for i, line in enumerate(ABOUT_CODE):
+        y = top + i * lh
+        num_col = CYAN if i == last else "#33405E"
+        parts = [mono(58, y, str(i + 1), 14, num_col, anchor="end")]
+        for col, text, kind in tokens[i]:
+            cls = ' class="m doc"' if kind == "doc" else ""
+            t = mono(code_x + col * cw, y, text, size, SYNTAX[kind])
+            parts.append(t.replace(' class="m"', cls, 1) if cls else t)
+        out.append(f'<g class="ln" style="animation-delay:{f(0.15 + i * 0.08)}s">{"".join(parts)}</g>')
+    end_x = code_x + len(ABOUT_CODE[last]) * cw + 3
+    out.append(f'<rect class="cur" x="{f(end_x)}" y="{top + last * lh - 17}" width="2.5" height="22" fill="{TEXT}"/>')
+
+    # minimap down the right edge
+    for i, line_tokens in enumerate(tokens):
+        for col, text, kind in line_tokens:
+            out.append(f'<rect x="{f(1120 + col * 0.55)}" y="{top - 20 + i * 6}" width="{f(max(len(text) * 0.55, 1.5))}" '
+                       f'height="3" rx="1" fill="{SYNTAX[kind]}" opacity=".45"/>')
+
+    # status bar
+    sy = status_y + 20
+    out.append(f'<circle cx="26" cy="{sy - 4}" r="4" fill="{GREEN}"/>' + mono(38, sy, "main", 12.5, MUTED) +
+               mono(96, sy, "0 problems", 12.5, DIM) +
+               mono(W - 24, sy, f"Ln {n}, Col {len(ABOUT_CODE[last]) + 1}   ·   spaces: 4", 12.5, DIM, anchor="end"))
+
+    # stat tiles
+    tw = (W - gap * (len(ABOUT_STATS) - 1)) / len(ABOUT_STATS)
+    for i, (num, label, col) in enumerate(ABOUT_STATS):
+        x = i * (tw + gap)
+        out.append(f'<defs><linearGradient id="tg{i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{col}"/>'
+                   f'<stop offset=".7" stop-color="{col}" stop-opacity="0"/></linearGradient>'
+                   f'<radialGradient id="tr{i}" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="{col}" stop-opacity=".16"/>'
+                   f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient></defs>')
+        out.append(f'<rect x="{f(x)}" y="{tile_y}" width="{f(tw)}" height="{tile_h}" rx="16" fill="url(#bg)"/>'
+                   f'<rect x="{f(x)}" y="{tile_y}" width="{f(tw)}" height="{tile_h}" rx="16" fill="url(#tr{i})"/>'
+                   f'<rect x="{f(x + 16)}" y="{tile_y}" width="{f(tw - 32)}" height="2" fill="url(#tg{i})"/>'
+                   f'<rect x="{f(x + .5)}" y="{tile_y + .5}" width="{f(tw - 1)}" height="{tile_h - 1}" rx="16" '
+                   f'fill="none" stroke="{LINE}"/>')
+        out.append(f'<text x="{f(x + 26)}" y="{tile_y + 66}" class="s" font-size="50" font-weight="800" '
+                   f'letter-spacing="-1" fill="{col}">{esc(num)}</text>')
+        out.append(f'<text x="{f(x + 27)}" y="{tile_y + 96}" class="s" font-size="18" fill="{MUTED}">{esc(label)}</text>')
+
+    alt = ("About Garv: an engineering student from India who turns everyday problems, like ER queues, "
+           "untracked buses and lost civic complaints, into software. Languages: Python, TypeScript, Dart, "
+           "Java, Kotlin. Builds AI pipelines, full-stack apps and Flutter apps. Contributing to Rocket.Chat, "
+           "exploring Oppia and Supabase. " + ", ".join(f"{n} {l}" for n, l, _ in ABOUT_STATS) + ".")
+    return svg(W, H, "".join(out), style, alt)
 
 
 def card(p, idx):
@@ -463,6 +644,7 @@ def footer():
 def main():
     print("building assets/")
     write("header.svg", header())
+    write("about.svg", about())
     write("footer.svg", footer())
     for i, p in enumerate(PROJECTS, 1):
         write(f"cards/{p['slug']}.svg", card(p, i))
