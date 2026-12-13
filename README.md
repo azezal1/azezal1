@@ -20,6 +20,10 @@
 <h2 align="center">Open Source</h2>
 
 <p align="center">
+  Bugs I found, reported and fixed in production codebases.
+</p>
+
+<p align="center">
   <a href="https://github.com/search?q=author%3Aazezal1+is%3Apr+-user%3Aazezal1&type=pullrequests">
     <img src="https://img.shields.io/github/issues-search?query=author%3Aazezal1%20is%3Apr%20-user%3Aazezal1&label=Upstream%20PRs&color=F97316&labelColor=0F0C29&style=for-the-badge&logo=github" alt="Pull requests to other projects" />
   </a>
@@ -28,17 +32,18 @@
 <table align="center">
   <tr>
     <th align="center" colspan="2">Project</th>
-    <th align="center">Contribution</th>
-    <th align="center" width="130">Pull requests</th>
+    <th align="center">Fix</th>
+    <th align="center" width="140">Status</th>
   </tr>
   <tr>
-    <td align="center" width="68"><a href="https://github.com/RocketChat/Rocket.Chat"><img src="https://github.com/RocketChat.png?size=88" width="44" alt="Rocket.Chat logo" /></a></td>
-    <td><a href="https://github.com/RocketChat/Rocket.Chat"><b>Rocket.Chat</b></a><br/><sub>RocketChat/Rocket.Chat</sub></td>
-    <td><code>/help</code> looked up a setting called <code>language</code>, which doesn't exist (the id is <code>Language</code>), so users without a personal language always got the shortcut list in English. Fixed the id and added tests for the user, workspace, then English fallback. In the Apps Engine, <code>IPostUserUpdated</code> was keyed to the user-<i>creation</i> method, so apps implementing it never received user updates. Fixed the key and added type-level tests.</td>
-    <td align="center">
-      <a href="https://github.com/RocketChat/Rocket.Chat/pull/44396"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44396?label=%2344396&labelColor=0F0C29&style=flat-square" alt="Rocket.Chat pull request 44396" /></a><br/>
-      <a href="https://github.com/RocketChat/Rocket.Chat/pull/44397"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44397?label=%2344397&labelColor=0F0C29&style=flat-square" alt="Rocket.Chat pull request 44397" /></a>
-    </td>
+    <td align="center" width="68" rowspan="2"><a href="https://github.com/RocketChat/Rocket.Chat"><img src="https://github.com/RocketChat.png?size=88" width="44" alt="Rocket.Chat logo" /></a></td>
+    <td rowspan="2"><a href="https://github.com/RocketChat/Rocket.Chat"><b>Rocket.Chat</b></a><br/><sub>RocketChat/Rocket.Chat</sub></td>
+    <td><b><code>/help</code> ignored the workspace language.</b> It read a setting called <code>language</code>, but the id is <code>Language</code>, so anyone without a personal language got the shortcut list in English. Fixed the id and added tests for the user, workspace, then English fallback.<br/><sub>Reported in <a href="https://github.com/RocketChat/Rocket.Chat/issues/44394">#44394</a></sub></td>
+    <td align="center"><a href="https://github.com/RocketChat/Rocket.Chat/pull/44396"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44396?label=PR%20%2344396&labelColor=0F0C29&style=flat-square" alt="Pull request 44396 status" /></a></td>
+  </tr>
+  <tr>
+    <td><b><code>IPostUserUpdated</code> asked apps for the wrong method.</b> The Apps Engine interface required <code>executePostUserCreated</code>, but the runtime calls <code>executePostUserUpdated</code>, so apps that followed the type never received user updates. Fixed the type and added type-level tests that fail on the old code.<br/><sub>Reported in <a href="https://github.com/RocketChat/Rocket.Chat/issues/44395">#44395</a></sub></td>
+    <td align="center"><a href="https://github.com/RocketChat/Rocket.Chat/pull/44397"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44397?label=PR%20%2344397&labelColor=0F0C29&style=flat-square" alt="Pull request 44397 status" /></a></td>
   </tr>
 </table>
 
@@ -46,29 +51,29 @@
 
 <table align="center">
   <tr>
-    <th align="center" width="160">Project</th>
+    <th align="center" width="170">Project</th>
     <th align="center">What it does</th>
-    <th align="center">Link</th>
+    <th align="center" width="150">Built with</th>
   </tr>
   <tr>
-    <td align="center"><b>MotionComic AI</b></td>
-    <td>Turns manga and comic pages into narrated videos: EasyOCR reads the text, LLaVA describes each panel, Llama writes the narration and Coqui TTS voices it</td>
-    <td align="center"><a href="https://github.com/azezal1/MotionComic-AI">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/MotionComic-AI"><b>MotionComic AI</b></a></td>
+    <td>Turns manga and comic pages into narrated videos. EasyOCR reads the text, LLaVA describes each panel, Llama writes the narration and Coqui TTS voices it, all on local models.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=py,fastapi,pytorch,opencv" height="26" alt="Python, FastAPI, PyTorch, OpenCV" /></td>
   </tr>
   <tr>
-    <td align="center"><b>MarketSense RL</b></td>
-    <td>Deep Q-Network trading agent trained on historical market data, with SHAP explanations for each action</td>
-    <td align="center"><a href="https://github.com/azezal1/MarketSense-RL">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/MarketSense-RL"><b>MarketSense RL</b></a></td>
+    <td>Deep Q-Network agent that learns to trade from historical market data, explains each action with SHAP, and connects to Angel One's broker API.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=py,pytorch,fastapi,react" height="26" alt="Python, PyTorch, FastAPI, React" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Scorelytics</b></td>
-    <td>Grades OMR answer sheets from phone photos with OpenCV, sending unclear marks to an ML fallback and batches to Celery workers</td>
-    <td align="center"><a href="https://github.com/azezal1/Scorelytics">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/Scorelytics"><b>Scorelytics</b></a></td>
+    <td>Grades 100-question OMR answer sheets from phone photos for Innomatics Research Labs. OpenCV detects the marks, unclear ones go to an ML fallback, and Celery scores batches in the background.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=py,fastapi,opencv,postgres,redis" height="26" alt="Python, FastAPI, OpenCV, PostgreSQL, Redis" /></td>
   </tr>
   <tr>
-    <td align="center"><b>PatientPulse AI</b></td>
-    <td>Emergency-room triage prototype with TensorFlow.js, voice commands and four languages</td>
-    <td align="center"><a href="https://github.com/azezal1/PatientPulseAI">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/PatientPulseAI"><b>PatientPulse AI</b></a></td>
+    <td>Emergency-room triage assistant: assesses patients in the browser with TensorFlow.js, takes voice commands, and works in English, Hindi, Tamil and Spanish.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=react,tensorflow,nodejs,express" height="26" alt="React, TensorFlow, Node.js, Express" /></td>
   </tr>
 </table>
 
@@ -76,34 +81,34 @@
 
 <table align="center">
   <tr>
-    <th align="center" width="160">Project</th>
+    <th align="center" width="170">Project</th>
     <th align="center">What it does</th>
-    <th align="center">Link</th>
+    <th align="center" width="150">Built with</th>
   </tr>
   <tr>
-    <td align="center"><b>TDMA Slot Planner</b></td>
-    <td>Assigns radio time-slots with distance-2 DSATUR graph colouring, so neighbours and hidden terminals never transmit together. Built for Vaan Megam Networks</td>
-    <td align="center"><a href="https://vaan-megam.vercel.app">Live demo</a><br/><a href="https://github.com/azezal1/Vaan-Megam">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/Vaan-Megam"><b>TDMA Slot Planner</b></a><br/><sub><a href="https://vaan-megam.vercel.app">Live demo ↗</a></sub></td>
+    <td>Assigns radio time-slots with distance-2 DSATUR graph colouring, so neighbours and hidden terminals never transmit together. Built for Vaan Megam Networks.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=py,html" height="26" alt="Python, HTML" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Aagman</b></td>
-    <td>Flutter app for live bus tracking in small Indian cities, on OpenStreetMap and Supabase</td>
-    <td align="center"><a href="https://github.com/azezal1/Aagman">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/Aagman"><b>Aagman</b></a></td>
+    <td>Live bus tracking for small cities and rural India: a map-first Flutter app on OpenStreetMap, with Supabase for auth and data.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=flutter,dart,supabase" height="26" alt="Flutter, Dart, Supabase" /></td>
   </tr>
   <tr>
-    <td align="center"><b>GovConnect</b></td>
-    <td>Civic complaint portal: citizens report issues with photos and map pins, officials track them to resolution</td>
-    <td align="center"><a href="https://github.com/azezal1/GovConnect">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/GovConnect"><b>GovConnect</b></a></td>
+    <td>Citizens report potholes, garbage and broken streetlights with photos and map pins; officials track each complaint from Pending to Resolved.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=react,tailwind,nodejs,express" height="26" alt="React, Tailwind CSS, Node.js, Express" /></td>
   </tr>
   <tr>
-    <td align="center"><b>ArchGreen</b></td>
-    <td>Green-building certification tracker for architects, with advice from a local Phi-3.5 model</td>
-    <td align="center"><a href="https://github.com/azezal1/ArchGreen">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/ArchGreen"><b>ArchGreen</b></a></td>
+    <td>Helps architects track green-building certification credits, ranks them by cost and benefit, and gives advice from a Phi-3.5 model running locally.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=react,tailwind" height="26" alt="React, Tailwind CSS" /></td>
   </tr>
   <tr>
-    <td align="center"><b>LeetFlow</b></td>
-    <td>LeetCode progress tracker with XP, streaks and topic-level analytics (MERN)</td>
-    <td align="center"><a href="https://github.com/azezal1/LeetFlow">Repository</a></td>
+    <td align="center"><a href="https://github.com/azezal1/LeetFlow"><b>LeetFlow</b></a></td>
+    <td>Gamified LeetCode tracker with XP, streaks, 75+ badges and per-topic progress.</td>
+    <td align="center"><img src="https://skillicons.dev/icons?i=mongodb,express,react,nodejs" height="26" alt="MongoDB, Express, React, Node.js" /></td>
   </tr>
 </table>
 
