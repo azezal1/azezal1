@@ -3,24 +3,25 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2400&pause=800&color=F97316&center=true&vCenter=true&width=760&lines=Python+%7C+TypeScript+%7C+Dart+%7C+AI%2FML;Contributing+to+Rocket.Chat;Computer+vision%2C+RL+and+LLM+pipelines;Full-stack+web+apps+and+Flutter+apps" alt="Python, TypeScript, Dart, AI/ML. Contributing to Rocket.Chat." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2400&pause=800&color=F97316&center=true&vCenter=true&width=760&lines=Python+%7C+TypeScript+%7C+Dart+%7C+AI%2FML;Contributing+to+Rocket.Chat+and+Oppia;Computer+vision%2C+RL+and+LLM+pipelines;Full-stack+web+apps+and+Flutter+apps" alt="Python, TypeScript, Dart, AI/ML. Contributing to Rocket.Chat and Oppia." />
 </p>
 
 <p align="center">
   <a href="https://github.com/RocketChat/Rocket.Chat/pulls?q=is%3Apr+author%3Aazezal1"><img src="https://img.shields.io/badge/Open%20source-Rocket.Chat-F5455C?style=for-the-badge&labelColor=0F0C29&logo=rocketdotchat&logoColor=white" alt="Rocket.Chat contributor" /></a>
+  <a href="https://github.com/oppia/oppia/pulls?q=is%3Apr+author%3Aazezal1"><img src="https://img.shields.io/badge/Open%20source-Oppia-00645C?style=for-the-badge&labelColor=0F0C29" alt="Oppia contributor" /></a>
   <img src="https://img.shields.io/badge/Based%20in-India-302B63?style=for-the-badge&labelColor=0F0C29" alt="Based in India" />
   <img src="https://img.shields.io/badge/Focus-AI%2FML%20%7C%20Full--stack-F97316?style=for-the-badge&labelColor=0F0C29" alt="Focus: AI/ML and full-stack" />
 </p>
 
 <p align="center">
   I build AI/ML pipelines, full-stack web apps and Flutter apps,<br/>
-  and I contribute bug fixes to open-source projects, starting with Rocket.Chat.
+  and I contribute bug fixes to open-source projects, including Rocket.Chat and Oppia.
 </p>
 
 <h2 align="center">Open Source</h2>
 
 <p align="center">
-  Bugs I found, reported and fixed in production codebases.
+  Bug fixes I've sent to production codebases, each with tests.
 </p>
 
 <p align="center">
@@ -36,14 +37,24 @@
     <th align="center" width="140">Status</th>
   </tr>
   <tr>
-    <td align="center" width="68" rowspan="2"><a href="https://github.com/RocketChat/Rocket.Chat"><img src="https://github.com/RocketChat.png?size=88" width="44" alt="Rocket.Chat logo" /></a></td>
-    <td rowspan="2"><a href="https://github.com/RocketChat/Rocket.Chat"><b>Rocket.Chat</b></a><br/><sub>RocketChat/Rocket.Chat</sub></td>
+    <td align="center" width="68" rowspan="3"><a href="https://github.com/RocketChat/Rocket.Chat"><img src="https://github.com/RocketChat.png?size=88" width="44" alt="Rocket.Chat logo" /></a></td>
+    <td rowspan="3"><a href="https://github.com/RocketChat/Rocket.Chat"><b>Rocket.Chat</b></a><br/><sub>RocketChat/Rocket.Chat</sub></td>
     <td><b><code>/help</code> ignored the workspace language.</b> It read a setting called <code>language</code>, but the id is <code>Language</code>, so anyone without a personal language got the shortcut list in English. Fixed the id and added tests for the user, workspace, then English fallback.<br/><sub>Reported in <a href="https://github.com/RocketChat/Rocket.Chat/issues/44394">#44394</a></sub></td>
     <td align="center"><a href="https://github.com/RocketChat/Rocket.Chat/pull/44396"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44396?label=PR%20%2344396&labelColor=0F0C29&style=flat-square" alt="Pull request 44396 status" /></a></td>
   </tr>
   <tr>
     <td><b><code>IPostUserUpdated</code> asked apps for the wrong method.</b> The Apps Engine interface required <code>executePostUserCreated</code>, but the runtime calls <code>executePostUserUpdated</code>, so apps that followed the type never received user updates. Fixed the type and added type-level tests that fail on the old code.<br/><sub>Reported in <a href="https://github.com/RocketChat/Rocket.Chat/issues/44395">#44395</a></sub></td>
     <td align="center"><a href="https://github.com/RocketChat/Rocket.Chat/pull/44397"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44397?label=PR%20%2344397&labelColor=0F0C29&style=flat-square" alt="Pull request 44397 status" /></a></td>
+  </tr>
+  <tr>
+    <td><b>Deletion time limit skipped the read-only room check.</b> With "Block message deleting after (n) minutes" set, <code>canDeleteMessageAsync</code> returned the time check's result early, so users could delete their own messages in read-only rooms. Now the limit only returns early to refuse, and the read-only check still runs. Added a test that failed before the fix.<br/><sub>Reported in <a href="https://github.com/RocketChat/Rocket.Chat/issues/44414">#44414</a></sub></td>
+    <td align="center"><a href="https://github.com/RocketChat/Rocket.Chat/pull/44415"><img src="https://img.shields.io/github/pulls/detail/state/RocketChat/Rocket.Chat/44415?label=PR%20%2344415&labelColor=0F0C29&style=flat-square" alt="Pull request 44415 status" /></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="68"><a href="https://github.com/oppia/oppia"><img src="https://github.com/oppia.png?size=88" width="44" alt="Oppia logo" /></a></td>
+    <td><a href="https://github.com/oppia/oppia"><b>Oppia</b></a><br/><sub>oppia/oppia</sub></td>
+    <td><b>Logged-out tutorial request crashed with a 500.</b> The editor's tutorial-event handler let logged-out users through for published explorations, then asserted a user id. It now requires login and returns a 401 JSON error, with a backend test for the logged-out case.<br/><sub>Fixes <a href="https://github.com/oppia/oppia/issues/19280">#19280</a></sub></td>
+    <td align="center"><a href="https://github.com/oppia/oppia/pull/28560"><img src="https://img.shields.io/github/pulls/detail/state/oppia/oppia/28560?label=PR%20%2328560&labelColor=0F0C29&style=flat-square" alt="Pull request 28560 status" /></a></td>
   </tr>
 </table>
 
