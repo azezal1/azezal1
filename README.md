@@ -3,19 +3,20 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2400&pause=800&color=F97316&center=true&vCenter=true&width=760&lines=Python+%7C+TypeScript+%7C+Dart+%7C+AI%2FML;Contributing+to+Rocket.Chat+and+Oppia;Computer+vision%2C+RL+and+LLM+pipelines;Full-stack+web+apps+and+Flutter+apps" alt="Python, TypeScript, Dart, AI/ML. Contributing to Rocket.Chat and Oppia." />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2400&pause=800&color=F97316&center=true&vCenter=true&width=760&lines=Python+%7C+TypeScript+%7C+Dart+%7C+AI%2FML;Contributing+to+Rocket.Chat%2C+Oppia+and+Django;Computer+vision%2C+RL+and+LLM+pipelines;Full-stack+web+apps+and+Flutter+apps" alt="Python, TypeScript, Dart, AI/ML. Contributing to Rocket.Chat, Oppia and Django." />
 </p>
 
 <p align="center">
   <a href="https://github.com/RocketChat/Rocket.Chat/pulls?q=is%3Apr+author%3Aazezal1"><img src="https://img.shields.io/badge/Open%20source-Rocket.Chat-F5455C?style=for-the-badge&labelColor=0F0C29&logo=rocketdotchat&logoColor=white" alt="Rocket.Chat contributor" /></a>
   <a href="https://github.com/oppia/oppia/pulls?q=is%3Apr+author%3Aazezal1"><img src="https://img.shields.io/badge/Open%20source-Oppia-00645C?style=for-the-badge&labelColor=0F0C29" alt="Oppia contributor" /></a>
+  <a href="https://github.com/django/django/pulls?q=is%3Apr+author%3Aazezal1"><img src="https://img.shields.io/badge/Open%20source-Django-0C4B33?style=for-the-badge&labelColor=0F0C29&logo=django&logoColor=white" alt="Django contributor" /></a>
   <img src="https://img.shields.io/badge/Based%20in-India-302B63?style=for-the-badge&labelColor=0F0C29" alt="Based in India" />
   <img src="https://img.shields.io/badge/Focus-AI%2FML%20%7C%20Full--stack-F97316?style=for-the-badge&labelColor=0F0C29" alt="Focus: AI/ML and full-stack" />
 </p>
 
 <p align="center">
   I build AI/ML pipelines, full-stack web apps and Flutter apps,<br/>
-  and I contribute bug fixes to open-source projects, including Rocket.Chat and Oppia.
+  and I contribute bug fixes to open-source projects, including Rocket.Chat, Oppia and Django.
 </p>
 
 <h2 align="center">Open Source</h2>
@@ -55,6 +56,12 @@
     <td><a href="https://github.com/oppia/oppia"><b>Oppia</b></a><br/><sub>oppia/oppia</sub></td>
     <td><b>Logged-out tutorial request crashed with a 500.</b> The editor's tutorial-event handler let logged-out users through for published explorations, then asserted a user id. It now requires login and returns a 401 JSON error, with a backend test for the logged-out case.<br/><sub>Fixes <a href="https://github.com/oppia/oppia/issues/19280">#19280</a></sub></td>
     <td align="center"><a href="https://github.com/oppia/oppia/pull/28560"><img src="https://img.shields.io/github/pulls/detail/state/oppia/oppia/28560?label=PR%20%2328560&labelColor=0F0C29&style=flat-square" alt="Pull request 28560 status" /></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="68"><a href="https://github.com/django/django"><img src="https://github.com/django.png?size=88" width="44" alt="Django logo" /></a></td>
+    <td><a href="https://github.com/django/django"><b>Django</b></a><br/><sub>django/django</sub></td>
+    <td><b><code>listurls</code> printed view paths that don't exist.</b> The new command built paths from <code>__module__</code> and <code>__name__</code>, so admin views, nested classes and <code>functools.partial</code> views showed paths like <code>django.contrib.admin.sites.index</code>. Now it unwraps partials and uses <code>__qualname__</code>, giving <code>django.contrib.admin.sites.AdminSite.index</code>. Added tests.<br/><sub>Reported in <a href="https://code.djangoproject.com/ticket/37604">ticket #37604</a></sub></td>
+    <td align="center"><a href="https://github.com/django/django/pull/22456"><img src="https://img.shields.io/github/pulls/detail/state/django/django/22456?label=PR%20%2322456&labelColor=0F0C29&style=flat-square" alt="Pull request 22456 status" /></a></td>
   </tr>
 </table>
 
