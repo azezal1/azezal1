@@ -54,8 +54,8 @@
   <tr>
     <td align="center" width="68"><a href="https://github.com/oppia/oppia"><img src="https://github.com/oppia.png?size=88" width="44" alt="Oppia logo" /></a></td>
     <td><a href="https://github.com/oppia/oppia"><b>Oppia</b></a><br/><sub>oppia/oppia</sub></td>
-    <td><b>Logged-out tutorial request crashed with a 500.</b> The editor's tutorial-event handler let logged-out users through for published explorations, then asserted a user id. It now requires login and returns a 401 JSON error, with a backend test for the logged-out case.<br/><sub>Fixes <a href="https://github.com/oppia/oppia/issues/19280">#19280</a></sub></td>
-    <td align="center"><a href="https://github.com/oppia/oppia/pull/28560"><img src="https://img.shields.io/github/pulls/detail/state/oppia/oppia/28560?label=PR%20%2328560&labelColor=0F0C29&style=flat-square" alt="Pull request 28560 status" /></a></td>
+    <td><b>Dropdowns in schema-based forms didn't save the selection.</b> The <code>&lt;select&gt;</code> used two-way <code>[(ngModel)]</code> plus <code>(ngModelChange)</code>, so the value changed before <code>updateValue()</code> ran, it saw no change and never notified the form. On the Moderator page, picking "collection" still saved an exploration. Switched to one-way binding and added a DOM-level test.<br/><sub>Fixes <a href="https://github.com/oppia/oppia/issues/22354">#22354</a></sub></td>
+    <td align="center"><a href="https://github.com/oppia/oppia/pull/28565"><img src="https://img.shields.io/github/pulls/detail/state/oppia/oppia/28565?label=PR%20%2328565&labelColor=0F0C29&style=flat-square" alt="Pull request 28565 status" /></a></td>
   </tr>
   <tr>
     <td align="center" width="68"><a href="https://github.com/django/django"><img src="https://github.com/django.png?size=88" width="44" alt="Django logo" /></a></td>
