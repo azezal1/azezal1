@@ -29,6 +29,9 @@
   <a href="https://github.com/search?q=author%3Aazezal1+is%3Apr+-user%3Aazezal1&type=pullrequests">
     <img src="https://img.shields.io/github/issues-search?query=author%3Aazezal1%20is%3Apr%20-user%3Aazezal1&label=Upstream%20PRs&color=F97316&labelColor=0F0C29&style=for-the-badge&logo=github" alt="Pull requests to other projects" />
   </a>
+  <a href="https://github.com/search?q=author%3Aazezal1+is%3Apr+is%3Amerged+-user%3Aazezal1&type=pullrequests">
+    <img src="https://img.shields.io/github/issues-search?query=author%3Aazezal1%20is%3Apr%20is%3Amerged%20-user%3Aazezal1&label=Merged&color=22C55E&labelColor=0F0C29&style=for-the-badge&logo=git&logoColor=white" alt="Merged pull requests to other projects" />
+  </a>
 </p>
 
 <table align="center">
@@ -64,7 +67,7 @@
   <tr>
     <td align="center" width="68"><a href="https://github.com/django/django"><img src="https://github.com/django.png?size=88" width="44" alt="Django logo" /></a></td>
     <td><a href="https://github.com/django/django"><b>Django</b></a><br/><sub>django/django</sub></td>
-    <td><b><code>listurls</code> printed view paths that don't exist.</b> The new command built paths from <code>__module__</code> and <code>__name__</code>, so admin views, nested classes and <code>functools.partial</code> views showed paths like <code>django.contrib.admin.sites.index</code>. Now it unwraps partials and uses <code>__qualname__</code>, giving <code>django.contrib.admin.sites.AdminSite.index</code>. Added tests.<br/><sub>Reported in <a href="https://code.djangoproject.com/ticket/37604">ticket #37604</a></sub></td>
+    <td><b><code>listurls</code> printed view paths that don't exist.</b> The new command built paths from <code>__module__</code> and <code>__name__</code>, so bound methods, including every admin view, showed up as <code>django.contrib.admin.sites.index</code>. Switched to <code>__qualname__</code>, which gives <code>django.contrib.admin.sites.AdminSite.index</code>. Added tests. Merged into Django's main branch.<br/><sub>Reported in <a href="https://code.djangoproject.com/ticket/37604">ticket #37604</a></sub></td>
     <td align="center"><a href="https://github.com/django/django/pull/22456"><img src="https://img.shields.io/github/pulls/detail/state/django/django/22456?label=PR%20%2322456&labelColor=0F0C29&style=flat-square" alt="Pull request 22456 status" /></a></td>
   </tr>
 </table>
