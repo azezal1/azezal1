@@ -65,10 +65,14 @@
     <td align="center"><a href="https://github.com/oppia/oppia/pull/28566"><img src="https://img.shields.io/github/pulls/detail/state/oppia/oppia/28566?label=PR%20%2328566&labelColor=0F0C29&style=flat-square" alt="Pull request 28566 status" /></a></td>
   </tr>
   <tr>
-    <td align="center" width="68"><a href="https://github.com/django/django"><img src="https://github.com/django.png?size=88" width="44" alt="Django logo" /></a></td>
-    <td><a href="https://github.com/django/django"><b>Django</b></a><br/><sub>django/django</sub></td>
+    <td align="center" width="68" rowspan="2"><a href="https://github.com/django/django"><img src="https://github.com/django.png?size=88" width="44" alt="Django logo" /></a></td>
+    <td rowspan="2"><a href="https://github.com/django/django"><b>Django</b></a><br/><sub>django/django</sub></td>
     <td><b><code>listurls</code> printed view paths that don't exist.</b> The new command built paths from <code>__module__</code> and <code>__name__</code>, so bound methods, including every admin view, showed up as <code>django.contrib.admin.sites.index</code>. Switched to <code>__qualname__</code>, which gives <code>django.contrib.admin.sites.AdminSite.index</code>. Added tests. Merged into Django's main branch.<br/><sub>Reported in <a href="https://code.djangoproject.com/ticket/37604">ticket #37604</a></sub></td>
     <td align="center"><a href="https://github.com/django/django/pull/22456"><img src="https://img.shields.io/github/pulls/detail/state/django/django/22456?label=PR%20%2322456&labelColor=0F0C29&style=flat-square" alt="Pull request 22456 status" /></a></td>
+  </tr>
+  <tr>
+    <td><b><code>naturaltime</code> crashed on a string or invalid <code>depth</code>.</b> The new <code>depth</code> argument went straight to <code>timesince()</code>, so <code>{{ value|naturaltime:"1" }}</code> or a depth from a context variable raised <code>TypeError</code>, and a depth of 0 crashed the page with <code>ValueError</code>. It now converts the depth with <code>int()</code> and returns the value unchanged when the depth isn't a positive integer, like <code>truncatechars</code>. Added tests.<br/><sub>Reported in <a href="https://code.djangoproject.com/ticket/37630">ticket #37630</a></sub></td>
+    <td align="center"><a href="https://github.com/django/django/pull/22493"><img src="https://img.shields.io/github/pulls/detail/state/django/django/22493?label=PR%20%2322493&labelColor=0F0C29&style=flat-square" alt="Pull request 22493 status" /></a></td>
   </tr>
 </table>
 
